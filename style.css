@@ -1,0 +1,153 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: red;
+    overflow: hidden;
+}
+
+.gameContainer {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background-image: url('background.png.jpg');
+    background-repeat: repeat-x;
+    background-size: cover;
+    animation: bgMove 5s linear infinite;
+}
+
+.dino {
+    position: absolute;
+    bottom: 0;
+    left: 50px;
+    width: 233px;
+    height: 150px;
+    background: url('dino.png.png') no-repeat;
+    background-size: cover;
+    z-index: 10;
+}
+
+.animateDino {
+    animation: dinoJump 0.8s linear;
+}
+
+.obstacle {
+    position: absolute;
+    bottom: 0;
+    left: 70vw;
+    width: 166px;
+    height: 113px;
+    background-image: url('lion.png.png');
+    background-size: cover;
+}
+
+.obstacleAni {
+    animation: obstacleMove 5s linear infinite;
+}
+
+.gameOver {
+    position: relative;
+    top: 60px;
+    text-align: center;
+    font-size: 40px;
+    color: black;
+    font-family: fantasy;
+}
+
+#reloadBtn {
+    display: none;
+    position: absolute;
+    top: 34%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 15px 30px;
+    font-size: 20px;
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+}
+
+#scorecont {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 100px;
+    padding: 10px;
+    font-size: 15px;
+    border: 5px solid rgb(6, 33, 243);
+    background-color: white;
+    text-align: center;
+}
+
+a:-webkit-any-link {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 10px;
+    font-size: 14px;
+    color: white;
+    background-color: red;
+    border: 2px solid white;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+/* Animations */
+@keyframes bgMove {
+    0% { background-position-x: 0; }
+    100% { background-position-x: -100vw; }
+}
+
+@keyframes dinoJump {
+    0% { bottom: 0; }
+    50% { bottom: 422px; }
+    100% { bottom: 0; }
+}
+
+@keyframes obstacleMove {
+    0% { left: 100vw; }
+    100% { left: -10vw; }
+}
+
+/* Mobile Responsive Styles */
+@media only screen and (max-width: 600px) {
+    .dino {
+        width: 120px;
+        height: 80px;
+        left: 20px;
+    }
+
+    .obstacle {
+        width: 100px;
+        height: 70px;
+        left: 60vw;
+    }
+
+    .gameOver {
+        font-size: 24px;
+        top: 30px;
+    }
+
+    #scorecont {
+        width: 80px;
+        font-size: 12px;
+        padding: 6px;
+    }
+
+    #reloadBtn {
+        font-size: 16px;
+        padding: 10px 20px;
+    }
+
+    a:-webkit-any-link {
+        top: 10px;
+        left: 10px;
+        font-size: 12px;
+        padding: 6px;
+    }
+}
